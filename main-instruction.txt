@@ -1,0 +1,23 @@
+We are continuing development of the Campus Peer-Tutoring & Automated Coding Portal.
+
+Before doing anything:
+
+Read MASTER_PROJECT_PROMPT.md completely.
+Read PROJECT_STATE.md completely.
+Inspect the relevant existing source files and database migrations.
+Establish what has actually been implemented.
+Identify the current development phase and outstanding tasks.
+
+Treat MASTER_PROJECT_PROMPT.md as the permanent architectural and behavioral instructions.
+
+Treat PROJECT_STATE.md as the latest project progress record, subject to verification against the actual codebase.
+
+Do not restart the project, replace existing architecture, or recreate functionality that already exists.
+
+Continue from the verified implementation state.
+
+My current task is:
+
+[INSERT TASK HERE]
+
+First explain your understanding and implementation plan. Then proceed with implementation, testing, and updating PROJECT_STATE.md where appropriate.
