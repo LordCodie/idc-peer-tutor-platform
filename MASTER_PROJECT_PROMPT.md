@@ -2,8 +2,38 @@ MASTER PROJECT CONTEXT & EXECUTION INSTRUCTIONS
 Campus Peer-Tutoring & Automated Coding Portal
 
 DOCUMENT TYPE: Persistent Project Context / System-Level Development Instructions
-PROJECT STATUS: Planning and phased implementation
+PROJECT STATUS: Phase 1 in progress; authenticated foundation implemented
 PRIMARY OBJECTIVE: Design, build, maintain, and deploy a zero-cost university peer-tutoring and automated coding assessment platform.
+
+CURRENT IMPLEMENTATION SNAPSHOT
+
+CONFIRMED AND IMPLEMENTED:
+
+- Next.js 16.5.1 App Router, React 19.3.1, and TypeScript 5.9.3 strict mode.
+- Tailwind CSS 4.3.3 and project ESLint configuration.
+- Passwordless Supabase email sign-in, auth callback exchange, sign-out, session
+  refresh proxy, protected dashboard, and server-verified profile loading.
+- Environment-variable validation for the public Supabase URL/key and app origin.
+- Initial `profiles` migration, `app_role` enum, profile creation trigger,
+  profile email-sync trigger, role-immutability constraint, and RLS policies.
+- Passwordless sign-in form with full-name metadata and student-first account
+  creation.
+
+VERIFIED:
+
+- `npm run lint` passes.
+- `npx tsc --noEmit` passes.
+- `npm run build` passes.
+
+NOT YET CONFIRMED ACTIVE:
+
+- The Supabase migration has not been applied or tested against a live project.
+- Supabase email provider settings and callback redirects must be configured.
+- University-domain restrictions and managed tutor/supervisor role assignment
+  remain pending.
+- No core problem, submission, discussion, session, audit, or supervisor
+  workflows are implemented.
+- Judge0 execution is deferred and must not be exposed or run from Codespaces.
 
 1. YOUR ROLE AND RESPONSIBILITIES
 
@@ -209,13 +239,19 @@ University domain restrictions must be configurable rather than permanently hard
 
 4.4 Code Execution
 
-Engine: Judge0 Community Edition.
+Code execution is deferred until the core tutoring workflows are implemented.
+Do not run a Judge0 instance in Codespaces or expose an execution service through
+a public forwarded port.
 
-Deployment options:
+Judge0 Community Edition remains the preferred future engine, subject to
+selecting and verifying secure, cost-appropriate isolated hosting. Possible
+future options include eligible Oracle Cloud Always Free infrastructure or
+university-provided infrastructure. Do not assume RapidAPI or any hosted
+execution API is free; verify current pricing and quotas and get approval before
+using a service that may incur costs.
 
-RapidAPI Free Tier, subject to its current quotas and availability.
-Self-hosted Judge0 through Docker on eligible Oracle Cloud Always Free infrastructure.
-University-provided infrastructure, if available.
+Until an isolated host is provisioned and approved, build and test the problem,
+editor, submission, and tutor workflows without executing submitted code.
 
 Supported languages should prioritize:
 
@@ -659,13 +695,20 @@ Use a modular project structure.
 
 An example structure:
 
-app/ (auth)/ (dashboard)/ api/ submissions/ problems/ discussions/ reviews/ sessions/ timesheets/
-
-components/ ui/ editor/ problems/ submissions/ discussions/ dashboard/ tutor/
-
-lib/ supabase/ judge0/ auth/ validation/ permissions/ audit/ exports/
-
-types/ database.ts application.ts
+src/
+  app/                  Next.js routes and route handlers
+  features/
+    auth/
+    problems/
+    submissions/
+    discussions/
+    reviews/
+    sessions/
+  components/           Shared UI components
+  lib/                  Shared infrastructure and utilities
+    supabase/
+    judge0/
+  types/
 
 supabase/ migrations/ seed.sql
 
@@ -865,41 +908,40 @@ Completion criteria:
 
 Users can authenticate, access authorized dashboards, and maintain profiles.
 
-PHASE 2 — AUTOMATED CODE EXECUTION
+PHASE 2 — CORE LEARNING AND TUTORING WORKFLOWS
 
 Objectives:
 
 Implement coding problem repository.
 Build problem details page.
-Integrate code editor.
-Implement language selection.
-Configure Judge0 integration.
-Implement secure submission API.
-Execute test cases.
-Calculate grading results.
-Store submission history.
-Display execution feedback.
-
-Completion criteria:
-
-Students can submit programming solutions and receive reliable automated grading results without accessing hidden test cases.
-
-PHASE 3 — TUTOR WORKFLOWS AND AUDIT LOGGING
-
-Objectives:
-
-Build tutor dashboard.
-Implement problem creation.
-Implement test case management.
-Implement discussion boards.
-Build tutor submission review queue.
-Implement tutoring session logging.
-Implement automatic audit events.
+Implement the code editor and language selection without executing submitted code.
+Implement secure code submission storage for tutor review.
+Build problem creation and test case management for authorized tutors.
+Build the tutor dashboard.
+Implement discussion boards and tutor submission review.
+Implement tutoring session logging and automatic audit events.
 Configure audit record immutability.
 
 Completion criteria:
 
-Tutors can perform qualifying activities, and verified activity records are generated automatically.
+Students can browse problems and submit code for tutor review, while hidden
+tests remain protected and no code is executed.
+
+PHASE 3 — ISOLATED CODE EXECUTION AND AUTOMATED GRADING
+
+Objectives:
+
+Select and provision secure, cost-appropriate isolated execution infrastructure.
+Integrate Judge0 behind the Next.js server layer.
+Implement asynchronous execution, resource limits, and submission rate limiting.
+Execute hidden test cases and calculate grading results server-side.
+Store execution history and display authorized feedback.
+Test that hidden test cases and privileged credentials are never exposed.
+
+Completion criteria:
+
+Students receive reliable automated grading without accessing hidden test cases
+or privileged execution credentials.
 
 PHASE 4 — TIMESHEET EXPORT AND PILOT LAUNCH
 
